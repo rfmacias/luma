@@ -1,0 +1,26 @@
+[
+  {
+    "id": "town", "title": "At the pier",
+    "lines": ["Ferry tickets: Turn left at the clock.", "Ferry entrance: Go straight for one block.", "Visitor center: Turn right at the clock."],
+    "tasks": [
+      {"ask":"You need to buy a ticket. Which way do you turn at the clock?", "options":["Right", "Left", "Go straight"], "answer":1, "line":0, "hint":"Find the place to pay, not the entrance.", "why":"Follow the sign for tickets. The right turn takes you to the visitor center."},
+      {"ask":"You have a ticket. How far do you walk straight to reach the entrance?", "options":["One block", "Two blocks", "Three blocks"], "answer":0, "line":1, "hint":"Look for the way in.", "why":"The entrance is where you go in. “For one block” tells you how far to walk."}
+    ]
+  },
+  {
+    "id": "cafe", "title": "At Bay Café",
+    "lines": ["Small coffee: $3", "Large coffee: $5", "To-go orders: Pick up at the window."],
+    "tasks": [
+      {"ask":"You have $4. Which coffee can you afford?", "options":["A large coffee", "Either size", "A small coffee"], "answer":2, "line":0, "hint":"Find the size that costs less than $4.", "why":"The small coffee costs $3. You need another dollar for the large one."},
+      {"ask":"You ordered coffee to take with you. Where do you get it?", "options":["At a table", "At the window", "At the door"], "answer":1, "line":2, "hint":"Look for the words that mean you won’t stay.", "why":"“To go” means you’re taking your order with you. “Pick up” tells you where to get it."}
+    ]
+  },
+  {
+    "id": "bus", "title": "At the bus station",
+    "lines": ["Bus 8 to the park: 9:10 AM", "Bus 3 to downtown: 9:20 AM", "Bus 8 to the park: 9:40 AM"],
+    "tasks": [
+      {"ask":"It’s 9:15 AM. Which bus goes downtown?", "options":["Bus 3", "Bus 8", "Both buses"], "answer":0, "line":1, "hint":"Match the destination before you check the time.", "why":"Bus 3 goes downtown. Both trips on Bus 8 go to the park."},
+      {"ask":"It’s still 9:15 AM. When is the next bus to the park?", "options":["9:10 AM", "9:20 AM", "9:40 AM"], "answer":2, "line":2, "hint":"One bus to the park already left.", "why":"The 9:10 bus left five minutes ago. The 9:20 bus goes downtown, so wait for the 9:40 bus."}
+    ]
+  }
+]

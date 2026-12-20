@@ -33,7 +33,8 @@ class MainActivity : ComponentActivity() {
                 val screen by store.screen.collectAsState()
                 Surface(Modifier.fillMaxSize().safeDrawingPadding()) {
                     if (screen.lessons.isEmpty()) Text(screen.error.ifBlank { "Opening Lumo…" }, Modifier.padding(24.dp))
-                    else Journey(screen, store)
+                    else if (screen.restoring) Text("Restoring profile…", Modifier.padding(24.dp))
+                    else key(screen.profileRevision) { Journey(screen, store) }
                 }
             }
         }
@@ -90,9 +91,11 @@ class MainActivity : ComponentActivity() {
     BackHandler(page != "Home") { page = "Home" }
     Column {
         if (page !in tabs && page != "Welcome") TextButton({ page = "Home" }) { Text("←  Home") }
+        if (state.restored) Text("Profile restored.")
         if (state.error.isNotEmpty()) Text(state.error, color = MaterialTheme.colorScheme.error)
         key(page, p.optInt("index:$id")) {
-            Column(Modifier.weight(1f).verticalScroll(rememberScrollState()).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
+            val scroll = rememberScrollState()
+            Column(Modifier.weight(1f).verticalScroll(scroll).padding(20.dp), verticalArrangement = Arrangement.spacedBy(16.dp)) {
                 Text("✦  Lumo", color = violet, fontWeight = FontWeight.Bold, style = MaterialTheme.typography.titleLarge)
                 when (page) {
                     "Welcome", "Me" -> {
@@ -108,6 +111,7 @@ class MainActivity : ComponentActivity() {
                                 Text("Days practiced: ${p.keys().asSequence().count { it.startsWith("day:") }}")
                                 Text("Reviews: ${p.optInt("reviews")}")
                             }
+                            BackupPanel(state, vm)
                             Action("Review saved expressions (${saved.size})") { review() }
                             saved.forEach { Phrase(it, true) { vm.toggle(it.str("id")) } }
                         }
@@ -123,6 +127,7 @@ class MainActivity : ComponentActivity() {
                             }
                         }
                         Title("Quick practice")
+                        OutlinedButton({ page = "Reading" }, wide, shape = shape) { Text("Reading · City signs") }
                         val due = saved.count { p.optLong(it.str("id")) <= System.currentTimeMillis() }
                         listOf(
                             Triple(R.drawable.item0, "Review expressions · $due due", "Review"),
@@ -146,6 +151,7 @@ class MainActivity : ComponentActivity() {
                             TextButton({ writingId = l.str("id"); page = "Writing" }) { Text("Practice writing") }
                         } }
                     }
+                    "Reading" -> Reading(lessons, scroll) { page = "Home" }
                     "Writing" -> Writing(lessons.first { it.str("id") == writingId }) { page = "Learn" }
                     "Explore" -> {
                         Title("Phrase book")

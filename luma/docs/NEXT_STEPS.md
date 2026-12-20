@@ -11,3 +11,9 @@ Del punto 3 ya hay seis situaciones de producción y distinción por ronda (inde
 ### Tras el repaso en contexto
 
 Hay nueve situaciones vinculadas a tarjetas y una prueba web de vencimiento simulado, no evidencia de retención tras un día real. La Fase 1 sigue abierta. Prioridad técnica: exportación y restauración locales con validación previa, confirmación y recuperación ante fallo, manteniendo las claves v1. Antes de instalar con otra firma no borrar la versión existente. Repetir el punto 1 en hardware, incluyendo rotación con borrador de repaso, salida sin puntuar y una sola valoración al reanudar. Probar las variantes con docente y situaciones no vistas tras una demora real antes de ampliar el registro de resultados. Revisar las alertas de dependencias de desarrollo en un cambio aislado.
+
+### Tras lectura y copias sobre c9a885e
+
+- Ya hay exportación/importación por cliente, sin sincronización. Prioridad: probar el selector de documentos con almacenamiento local en Android 8 y 15, cancelación, rotación, falta de espacio, interrupción de escritura y recuperación real en otra instalación de prueba. No borrar la instalación de uso. Probar cierre forzado tras una edición normal; sigue siendo asíncrona.
+- Repetir aceptación de lectura con TalkBack, fuente al 200 % y rotación tras elegir solo la línea. Revisar con docente las seis tareas y comparar con avisos no vistos después de una demora real. No convertir el resumen de lectura en puntuación de nivel.
+- Proteger la distribución: asegurar que recursos, wrapper y artefactos de descarga estén disponibles al desplegar desde un clon limpio. Mantener firma privada estable fuera del repositorio. Seguir con migración probada y revisión aislada de dependencias antes de ampliar historial.

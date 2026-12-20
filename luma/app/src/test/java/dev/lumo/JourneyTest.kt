@@ -75,3 +75,31 @@ class JourneyTest : ComposeJourney() {
         compose.onNodeWithText("Correct responses: 3 of 3").assertExists()
     }
 }
+
+@RunWith(RobolectricTestRunner::class)
+class ReadingJourneyTest : ComposeJourney() {
+    @Test fun findEvidence() {
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Get started").fetchSemanticsNodes().isNotEmpty() }
+        press("Get started")
+        press("Reading · City signs")
+        press("Show a hint")
+        press("Visitor center:")
+        press("Left")
+        press("Check both")
+        compose.onNodeWithText("Right answer. Check the line again.").assertExists()
+        press("Try again")
+        val pairs = listOf("Ferry tickets:" to "Left", "Ferry entrance:" to "One block",
+            "Small coffee:" to "A small coffee", "To-go orders:" to "At the window",
+            "Bus 3 to downtown:" to "Bus 3", "Bus 8 to the park: 9:40 AM" to "9:40 AM")
+        pairs.forEachIndexed { index, (line, answer) ->
+            press(line)
+            compose.onNodeWithText(answer).performScrollTo().performClick()
+            press("Check both")
+            compose.onNodeWithText("Both match!").assertExists()
+            press(if (index == pairs.lastIndex) "See results" else "Next question")
+        }
+        compose.onNodeWithText("5 of 6 tasks.", substring = true).assertExists()
+        press("Done")
+        compose.onNodeWithText("Getting around town").assertExists()
+    }
+}

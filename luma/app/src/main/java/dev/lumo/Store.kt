@@ -26,7 +26,14 @@ internal class LocalStore(app: Application) : SQLiteOpenHelper(app, "lumo.db", n
     fun save(value: String) = writableDatabase.execSQL("INSERT OR REPLACE INTO learner VALUES (1, ?)", arrayOf(value))
 }
 
-data class Screen(val lessons: List<JSONObject> = emptyList(), val data: JSONObject = JSONObject(), val error: String = "")
+data class Screen(
+    val lessons: List<JSONObject> = emptyList(),
+    val data: JSONObject = JSONObject(),
+    val error: String = "",
+    val restoring: Boolean = false,
+    val restored: Boolean = false,
+    val profileRevision: Int = 0
+)
 class Store(app: Application) : AndroidViewModel(app) {
     private val db = LocalStore(app)
     @OptIn(ExperimentalCoroutinesApi::class)
@@ -39,6 +46,8 @@ class Store(app: Application) : AndroidViewModel(app) {
                 val course = app.assets.open("course.json").bufferedReader().use { JSONObject(it.readText()) }
                 require(course.getInt("version") == 1)
                 val lessons = course.getJSONArray("lessons").objects()
+                val notices = app.assets.open("reading.json").bufferedReader().use { JSONArray(it.readText()).objects() }
+                lessons.forEach { lesson -> lesson.put("reading", notices.single { it.str("id") == lesson.str("id") }) }
                 val writing = app.assets.open("writing.json").bufferedReader().use { JSONObject(it.readText()) }
                 lessons.forEach { it.put("writing", writing.getJSONArray(it.str("id"))) }
                 val recall = app.assets.open("recall.json").bufferedReader().use { JSONObject(it.readText()) }
@@ -49,9 +58,23 @@ class Store(app: Application) : AndroidViewModel(app) {
             } catch (e: Exception) { state.value = Screen(error = "Couldn’t open your course. Restart Lumo.") }
         }
     }
+    fun restore(data: JSONObject) {
+        if (state.value.restoring) return
+        state.value = state.value.copy(restoring = true)
+        viewModelScope.launch {
+            try {
+                // A single SQLite statement commits atomically after earlier queued edits.
+                withContext(io) { db.save(data.toString()) }
+                state.value = Screen(state.value.lessons, data, restored = true, profileRevision = state.value.profileRevision + 1)
+            } catch (e: Exception) {
+                state.value = state.value.copy(restoring = false, error = "Restore failed. Your previous profile is still active.")
+            }
+        }
+    }
     fun edit(change: JSONObject.() -> Unit) {
+        if (state.value.restoring) return
         val next = JSONObject(state.value.data.toString()).apply(change)
-        state.value = state.value.copy(data = next)
+        state.value = state.value.copy(data = next, restored = false)
         val snapshot = next.toString()
         viewModelScope.launch(io) {
             try { db.save(snapshot) }

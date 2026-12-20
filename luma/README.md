@@ -8,7 +8,7 @@ Abrir la raíz de este repositorio en Android Studio con JDK 17, Android SDK Pla
 
 - Linux/macOS: `./gradlew assembleDebug testDebugUnitTest lintDebug` (Windows: `gradlew.bat`).
 - APK de desarrollo: `app/build/outputs/apk/debug/app-debug.apk`. Android 8.0+ (API 26). No es un lanzamiento de producción.
-- Dispositivo de pruebas autorizado: `adb devices` y `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Las actualizaciones requieren la misma firma. No desinstalar para resolver conflictos si hay datos importantes; aún no hay exportación.
+- Dispositivo de pruebas autorizado: `adb devices` y `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Las actualizaciones requieren la misma firma. No desinstalar para resolver conflictos si hay datos importantes. Una versión anterior sin exportación no puede crear copias con esta función.
 - Informes: `app/build/reports/tests/testDebugUnitTest/index.html` y `app/build/reports/lint-results-debug.html`.
 
 ## Aceptación manual
@@ -32,3 +32,15 @@ Pruebas web independientes: desde la raíz superior, con la web iniciada, ejecut
 Guarda “How do I get to …?” en la primera lección. En Android abre Home → Review expressions; en web Home → Flashcards. Antes de Reveal expression, elige **Try a new situation**. Pide indicaciones al museo: “How can I get to the museum?” Prueba también una respuesta no prevista, la pista y el reintento. **Rate my recall** muestra la expresión y las valoraciones; solo al seleccionar una se registra el repaso. Salir antes no programa nada. Con Good, volver de inmediato debe indicar “Practicing early”. El botón Reveal expression sigue disponible para el repaso oral original.
 
 `node tests/recall.mjs` desde la raíz web, con las mismas variables de las otras pruebas. Usa perfiles de navegador temporales y adelanta el reloj del navegador para verificar el vencimiento. No altera el reloj del dispositivo. El proyecto Android se abre desde `luma/`.
+
+## Lectura de avisos · Fase 1
+
+Home → Quick practice → **Reading** en web o **Reading · City signs** en Android. En el muelle, elige “Visitor center…” y “Left”: el aviso de respuesta correcta con evidencia equivocada debe permitir reintentar. Elige “Ferry tickets…” y “Left”. Comprueba la explicación, prueba una pista en otra pregunta y completa los tres avisos. Se cuentan las parejas correctas al primer intento sin pista, solo durante la ronda. Salir descarta la ronda, no la lección. No se evalúa producción ni se asigna nivel.
+
+## Copia local de progreso v1
+
+En **Me**, guarda primero los cambios de nombre. Usa **Export backup** y conserva el JSON sin editar en una ubicación privada, preferiblemente local. No está cifrado. Android usa el selector del sistema; un proveedor externo elegido por el usuario podría sincronizar el archivo. Las copias de Android y del navegador **no son intercambiables**. Incluyen el perfil guardado, los borradores de las lecciones, los días, los resultados acumulados, los guardados y sus fechas; no incluyen la pantalla abierta ni rondas temporales de lectura, repaso o escritura. Máximo 512 KiB.
+
+Para probar sin arriesgar datos, usa perfiles de prueba. Deja una lección a medias, guarda una expresión y valórala. Exporta, cambia el nombre y abre **Import backup**. Prueba cancelar, seleccionar un archivo truncado y volver a importar el original. Solo **Replace profile** sustituye el progreso completo. No hay combinación ni deshacer: exporta el perfil actual antes de confirmar. Cierra y vuelve a abrir; revisa nombre, fecha de repaso y borrador. No desinstales una versión anterior con datos para solucionar un conflicto de firma.
+
+Web: `node tests/reading.mjs` y `node tests/backup.mjs` con las mismas variables que `journey.mjs`. Usa `npm ci` desde la raíz web para instalar las versiones bloqueadas. Las descargas de Me requieren publicar `public/lumo-debug.apk` y `public/lumo-source.zip` junto a los recursos web.

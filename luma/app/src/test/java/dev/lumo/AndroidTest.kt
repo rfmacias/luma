@@ -55,5 +55,37 @@ class AndroidTest {
             assertTrue(answers.distinct().size >= 2 && answers.none { it.isBlank() })
         }
     }
+    @Test fun readingContent() {
+        val assets = RuntimeEnvironment.getApplication().assets
+        val notices = assets.open("reading.json").bufferedReader().use { org.json.JSONArray(it.readText()).objects() }
+        assertEquals(listOf("town", "cafe", "bus"), notices.map { it.str("id") })
+        notices.forEach { notice ->
+            val lines = notice.choices("lines")
+            val tasks = notice.getJSONArray("tasks").objects()
+            assertEquals(2, tasks.size)
+            tasks.forEach { task ->
+                assertTrue(task.getInt("line") in lines.indices)
+                assertTrue(task.getInt("answer") in task.choices("options").indices)
+                listOf("ask", "hint", "why").forEach { assertTrue(task.str(it).isNotBlank()) }
+            }
+        }
+    }
+    @Test fun backupRoundTrip() {
+        val app = RuntimeEnvironment.getApplication()
+        val lessons = app.assets.open("course.json").bufferedReader().use { JSONObject(it.readText()).getJSONArray("lessons").objects() }
+        val snapshot = JSONObject().put("name", "Ana").put("current", "town").put("index:town", 2)
+            .put("answer", "le").put("turn", 1750000000000L).put("reviews", 1).put("day:2026-02-28", true)
+            .put("draft:bus", "downtown").put("done:cafe", true).put("checked:bus", false)
+        val bytes = AndroidBackup.encode(snapshot, lessons)
+        val data = AndroidBackup.decode(bytes.inputStream(), lessons)
+        LocalStore(app).use { it.save(data.toString()) }
+        LocalStore(app).use { assertEquals(snapshot.toString(), it.read().toString()) }
+        val json = bytes.decodeToString()
+        listOf(json.dropLast(1), json + "{}", json.replace("android", "web"), json.replace("town", "other"),
+            json.replace("2026-02-28", "2026-02-30"), json.replace(":2,", ":99,"), json.replace("turn", "unknown"),
+            json.replace("1750000000000", "-1"), "[".repeat(600000)).forEach {
+            assertTrue(runCatching { AndroidBackup.decode(it.byteInputStream(), lessons) }.isFailure)
+        }
+    }
     @Test fun launch() { Robolectric.buildActivity(MainActivity::class.java).use { it.setup(); assertFalse(it.get().isFinishing) } }
 }

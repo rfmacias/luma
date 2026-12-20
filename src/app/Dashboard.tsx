@@ -1,5 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import WebBackup, { validProfile } from "./WebBackup";
+import Reading from "./Reading";
 import Writing from "./Writing";
 import Image from "next/image";
 import {
@@ -34,7 +36,7 @@ type Progress = {
   checked: boolean;
   score: number;
 };
-type Profile = {
+export type Profile = {
   name: string;
   goal: number;
   days: string[];
@@ -111,15 +113,22 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
     [reveal, flip] = useState(false),
     [notice, tell] = useState(""),
     [card, select] = useState("");
+  const locked = useRef(false);
   const dialog = useRef<HTMLDialogElement>(null);
   useEffect(() => {
     const load = () => {
       time(new Date());
       try {
+        locked.current = false;
         const value = localStorage.getItem(key);
-        if (value) set(JSON.parse(value));
+        if (value) {
+          const data = JSON.parse(value);
+          if (!validProfile(data)) throw Error();
+          set(data);
+        }
       } catch {
-        fail("Local data unavailable. Progress may not be saved.");
+        locked.current = true;
+        fail("Local data unavailable. Changes won’t be saved. Restore a browser backup in Me.");
       }
     };
     load();
@@ -140,6 +149,7 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
     if (study)
       next.days = Array.from(new Set([...p.days, dateKey(new Date())]));
     set(next);
+    if (locked.current) return;
     try {
       localStorage.setItem(key, JSON.stringify(next));
     } catch {
@@ -429,12 +439,17 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
             <section>
               <div className="heading">
                 <h2>Quick practice</h2>
+                <div className="skills">
+                <button className="link writing" onClick={() => open("Reading")}>
+                  <BookOpen size={17} /> Reading
+                </button>
                 <button
                   className="link writing"
                   onClick={() => open("Writing topics")}
                 >
                   <PenLine size={17} /> Writing
                 </button>
+                </div>
               </div>
               <div className="grid">
                 {practice.map((name, i) => (
@@ -549,6 +564,9 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
               )}
             </section>
             <section>
+              <WebBackup profile={p} storageKey={key} restored={data => { locked.current = false; set(data); fail(""); }} />
+            </section>
+            <section>
               <h2>Android · Preview build</h2>
               <p>
                 Android 8 or newer. Debug build for personal testing. Progress
@@ -580,6 +598,7 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
           <button aria-label="Close" className="close" onClick={() => open("")}>
             <X />
           </button>
+          {modal === "Reading" && <Reading finish={() => open("")} />}
           {modal === "Profile" && (
             <form
               onSubmit={(e) => {
