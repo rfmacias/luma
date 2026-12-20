@@ -43,5 +43,17 @@ class AndroidTest {
             }
         }
     }
+    @Test fun recallCoverage() {
+        fun read(name: String) = RuntimeEnvironment.getApplication().assets.open(name).bufferedReader().use { JSONObject(it.readText()) }
+        val cards = read("course.json").getJSONArray("lessons").objects().flatMap { it.steps() }
+        val recall = read("recall.json")
+        assertEquals(cards.map { it.str("id") }.toSet(), recall.keys().asSequence().toSet())
+        cards.forEach { card ->
+            val task = recall.getJSONObject(card.str("id"))
+            listOf("scene", "why", "hint").forEach { assertTrue(task.str(it).isNotBlank()) }
+            val answers = task.choices("answers")
+            assertTrue(answers.distinct().size >= 2 && answers.none { it.isBlank() })
+        }
+    }
     @Test fun launch() { Robolectric.buildActivity(MainActivity::class.java).use { it.setup(); assertFalse(it.get().isFinishing) } }
 }

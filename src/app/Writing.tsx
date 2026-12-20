@@ -2,6 +2,8 @@ import { useState } from "react";
 import { ArrowRight, Lightbulb } from "lucide-react";
 import catalog from "../../luma/app/src/main/assets/writing.json";
 
+import recall from "../../luma/app/src/main/assets/recall.json";
+
 function normalize(text: string) {
   return text
     .toLowerCase()
@@ -17,13 +19,17 @@ function normalize(text: string) {
 export default function Writing({
   id,
   title,
+  inContext = false,
   finish,
 }: {
   id: string;
   title: string;
+  inContext?: boolean;
   finish: () => void;
 }) {
-  const tasks = catalog[id as keyof typeof catalog];
+  const tasks = inContext
+    ? [recall[id as keyof typeof recall]]
+    : catalog[id as keyof typeof catalog];
   const [results, setResults] = useState<boolean[]>([]);
   const [answer, type] = useState("");
   const [hint, showHint] = useState(false);
@@ -55,7 +61,7 @@ export default function Writing({
   return (
     <>
       <div className="eyebrow">
-        Writing · {title} · {results.length + 1} / {tasks.length}
+        {inContext ? "Recall in context" : `Writing · ${title} · ${results.length + 1} / ${tasks.length}`}
       </div>
       <h2>What would you say?</h2>
       <p className="story">{task.scene}</p>
@@ -112,6 +118,7 @@ export default function Writing({
               type="button"
               className="primary"
               onClick={() => {
+                if (matched && inContext) return finish();
                 if (matched) setResults([...results, !assisted]);
                 retrying(!matched);
                 showHint(false);
@@ -121,11 +128,18 @@ export default function Writing({
             >
               {!matched
                 ? "Try again"
-                : results.length + 1 === tasks.length
+                : inContext
+                  ? "Rate my recall"
+                  : results.length + 1 === tasks.length
                   ? "See results"
                   : "Next situation"}
               <ArrowRight size={18} />
             </button>
+            {inContext && !matched && (
+              <button type="button" className="link" onClick={finish}>
+                Rate my recall
+              </button>
+            )}
           </>
         )}
       </form>

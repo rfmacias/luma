@@ -11,15 +11,15 @@ private fun reply(text: String) = text.lowercase().replace('’', '\'').replace(
     .replace(Regex("\\s+"), " ").trim().trimEnd('.', '?', '!').trim().removePrefix("excuse me ")
 
 @Composable
-internal fun Writing(lesson: JSONObject, finish: () -> Unit) {
-    val tasks = lesson.getJSONArray("writing").objects()
+internal fun Writing(lesson: JSONObject, inContext: Boolean = false, finish: () -> Unit) {
+    val tasks = if (inContext) listOf(lesson.getJSONObject("recall")) else lesson.getJSONArray("writing").objects()
     var index by rememberSaveable { mutableIntStateOf(0) }
     var independent by rememberSaveable { mutableIntStateOf(0) }
     var answer by rememberSaveable { mutableStateOf("") }
     var checked by rememberSaveable { mutableStateOf(false) }
     var hint by rememberSaveable { mutableStateOf(false) }
     var retry by rememberSaveable { mutableStateOf(false) }
-    Text("Writing · ${lesson.str("title")}")
+    Text(if (inContext) "Recall in context" else "Writing · ${lesson.str("title")}")
     if (index == tasks.size) {
         Text("Practice complete!", style = MaterialTheme.typography.headlineSmall)
         Text("$independent of ${tasks.size} matched on your first try without a hint.")
@@ -46,6 +46,10 @@ internal fun Writing(lesson: JSONObject, finish: () -> Unit) {
         })
         Text(options.first(), style = MaterialTheme.typography.titleLarge)
         Text(task.str("why"))
+        if (inContext) {
+            Button(finish) { Text("Rate my recall") }
+            if (matched) return
+        }
         Button({
             if (matched) {
                 if (!hint && !retry) independent++

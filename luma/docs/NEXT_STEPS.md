@@ -7,3 +7,7 @@
 ### Ajuste tras la primera ronda de escritura
 
 Del punto 3 ya hay seis situaciones de producción y distinción por ronda (independiente / con ayuda o reintento). Falta la revisión editorial de variantes, especialmente respuestas válidas no previstas, y probar transferencia diferida. No registrar intentos históricos antes de exportación/recuperación. Mantener como prioridad las pruebas en dispositivo y la protección del progreso de los puntos 1 y 2. Verificar también rotación con una pista abierta y reintento tras mostrar el modelo.
+
+### Tras el repaso en contexto
+
+Hay nueve situaciones vinculadas a tarjetas y una prueba web de vencimiento simulado, no evidencia de retención tras un día real. La Fase 1 sigue abierta. Prioridad técnica: exportación y restauración locales con validación previa, confirmación y recuperación ante fallo, manteniendo las claves v1. Antes de instalar con otra firma no borrar la versión existente. Repetir el punto 1 en hardware, incluyendo rotación con borrador de repaso, salida sin puntuar y una sola valoración al reanudar. Probar las variantes con docente y situaciones no vistas tras una demora real antes de ampliar el registro de resultados. Revisar las alertas de dependencias de desarrollo en un cambio aislado.

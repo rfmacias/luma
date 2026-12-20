@@ -761,6 +761,29 @@ select,
   .quick small {
     display: none;
   }
+  .quick.t0 {
+    position: relative;
+  }
+  .quick .due-count {
+    display: block;
+    position: absolute;
+    top: 6px;
+    right: 5px;
+    margin: 0;
+    padding: 4px 7px;
+    border-radius: 16px;
+    background: var(--blue);
+    color: white;
+    font-size: 11px;
+    font-weight: 650;
+  }
+  .due-count span {
+    position: absolute;
+    clip-path: inset(50%);
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+  }
   .row {
     padding: 12px;
     gap: 10px;

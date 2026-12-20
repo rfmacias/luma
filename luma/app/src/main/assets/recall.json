@@ -1,0 +1,56 @@
+{
+  "directions": {
+    "scene": "You’re outside a hotel. Ask a local for directions to the museum.",
+    "hint": "Start with “How” and use “get to.”",
+    "answers": ["How do I get to the museum?", "How can I get to the museum?", "How do we get to the museum?", "Could you tell me how to get to the museum?", "Can you tell me how to get to the museum?", "Which way is the museum?", "What's the best way to get to the museum?"],
+    "why": "Use “get to” before a destination. In a direct question, put “do” or “can” before “I.”"
+  },
+  "blocks": {
+    "scene": "A visitor asks about the post office. Tell them to keep walking straight for three city blocks.",
+    "hint": "Use “go” or “walk” and give the distance in blocks.",
+    "answers": ["Go straight for three blocks.", "Walk straight for three blocks.", "Go straight three blocks.", "Walk straight three blocks.", "Keep going straight for three blocks.", "Keep walking straight for three blocks.", "Go straight for 3 blocks.", "Walk straight for 3 blocks."],
+    "why": "Use the plural “blocks” after three. Both “go straight three blocks” and “go straight for three blocks” sound natural."
+  },
+  "turn": {
+    "scene": "You’re giving a friend driving directions. Tell them to make a left when they reach the gas station.",
+    "hint": "Start with “Turn” and mark the landmark with “at.”",
+    "answers": ["Turn left at the gas station.", "Make a left at the gas station.", "Take a left at the gas station.", "Turn left when you get to the gas station.", "Turn left when you reach the gas station.", "At the gas station turn left."],
+    "why": "“At” marks where to turn. “Make a left” is a common US alternative to “turn left.”"
+  },
+  "order": {
+    "scene": "You’re at a food truck. Ask politely for a lemonade.",
+    "hint": "Try “Could I” followed by “get” or “have.”",
+    "answers": ["Could I get a lemonade, please?", "Could I get a lemonade?", "Can I get a lemonade?", "Can I get a lemonade, please?", "Could I have a lemonade?", "Could I have a lemonade, please?", "Can I have a lemonade, please?", "I'd like a lemonade, please.", "A lemonade, please.", "Could I get some lemonade?"],
+    "why": "“Could I get” makes a polite request. At a food truck, “a lemonade” means one serving."
+  },
+  "take": {
+    "scene": "The cashier asks, “Is that sandwich for here or to go?” You’re taking it back to work. Give a short, polite answer.",
+    "hint": "Choose the option for eating somewhere else. Add “please.”",
+    "answers": ["To go, please.", "To go, thanks.", "To go, thank you.", "I'll take it to go, please.", "I'd like it to go, please.", "Can I get it to go, please?", "To go."],
+    "why": "“To go” means you’re taking the food with you. Adding “please” makes the short answer warmer."
+  },
+  "all": {
+    "scene": "You’ve picked out two muffins. The baker asks, “Anything else?” Decline and thank them.",
+    "hint": "Say your order is complete, or start with “No.”",
+    "answers": ["That's all, thanks.", "That's all, thank you.", "No, thanks.", "No, thank you.", "That's it, thanks.", "That's it, thank you.", "No, that's all, thanks.", "No, that's all, thank you.", "I'm all set, thanks."],
+    "why": "“That’s all” closes the order. “No, thanks” works here because the baker offered something more."
+  },
+  "downtown": {
+    "scene": "You’re about to board a bus. Ask the driver if it goes to the airport.",
+    "hint": "Use “Does this bus” and the base form of “go.”",
+    "answers": ["Does this bus go to the airport?", "Does it go to the airport?", "Does this bus stop at the airport?", "Is this the bus to the airport?", "Will this bus take me to the airport?", "Do you go to the airport?"],
+    "why": "Use “go” after “does.” Say “go to the airport,” but “go downtown” without “to.”"
+  },
+  "next": {
+    "scene": "On the train, a tourist asks, “When do we reach City Hall?” Tell them City Hall is the very next stop.",
+    "hint": "You can replace “City Hall” with “It.”",
+    "answers": ["It's the next stop.", "It is the next stop.", "City Hall is the next stop.", "The next stop is City Hall.", "It's next.", "City Hall is next.", "The next stop.", "Next stop."],
+    "why": "In “It’s the next stop,” “it” refers to City Hall. “Next” means there are no other stops before it."
+  },
+  "off": {
+    "scene": "You’re riding a shuttle to the zoo. Ask the driver which stop to use for the zoo. Include your destination.",
+    "hint": "Use “get off” for leaving the shuttle and “for” before the destination.",
+    "answers": ["Where should I get off for the zoo?", "Where do I get off for the zoo?", "Where can I get off for the zoo?", "Which stop is it for the zoo?", "Which stop should I get off at for the zoo?", "Which stop is for the zoo?", "What stop is the zoo?", "Where should I get off to get to the zoo?"],
+    "why": "Use “get off” when leaving a bus, shuttle, or train. “For the zoo” tells the driver where you want to go."
+  }
+}

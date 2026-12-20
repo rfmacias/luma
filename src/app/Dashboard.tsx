@@ -446,11 +446,11 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
                     <Art id={i} />
                     <span>
                       <strong>{name}</strong>
-                      <small>
+                      <small className={i === 0 && due.length ? "due-count" : undefined}>
                         {
                           [
                             saved.length
-                              ? `${due.length} due for review`
+                              ? <>{due.length}<span> due for review</span></>
                               : "Review expressions",
                             "Train your ear",
                             "Speak out loud",
@@ -770,6 +770,17 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
               </button>
             </>
           )}
+          {modal === "Recall" && (
+            <Writing
+              id={currentCard.id}
+              title="Recall"
+              inContext
+              finish={() => {
+                flip(true);
+                show("Flashcards");
+              }}
+            />
+          )}
           {modal === "reviewed" && (
             <>
               <h2>Review recorded</h2>
@@ -797,9 +808,17 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
                   <h2>{currentCard.cue}</h2>
                   {notice && <p role="status">{notice}</p>}
                   {!reveal ? (
-                    <button className="primary" onClick={() => flip(true)}>
-                      Reveal expression
-                    </button>
+                    <>
+                      {p.saved[currentCard.id] > (now?.getTime() ?? 0) && (
+                        <p>Practicing early</p>
+                      )}
+                      <button className="primary" onClick={() => show("Recall")}>
+                        <PenLine size={18} /> Try a new situation
+                      </button>
+                      <button className="link" onClick={() => flip(true)}>
+                        Reveal expression
+                      </button>
+                    </>
                   ) : (
                     <>
                       <div className="feedback">

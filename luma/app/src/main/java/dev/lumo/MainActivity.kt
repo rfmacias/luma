@@ -67,6 +67,7 @@ class MainActivity : ComponentActivity() {
     var page by rememberSaveable { mutableStateOf(if (p.has("name")) "Home" else "Welcome") }
     var draft by rememberSaveable { mutableStateOf(p.optString("name")) }
     var writingId by rememberSaveable { mutableStateOf("") }
+    var inContext by rememberSaveable { mutableStateOf(false) }
     var reviewId by rememberSaveable { mutableStateOf("") }
     var reveal by rememberSaveable { mutableStateOf(false) }
     var message by rememberSaveable { mutableStateOf("") }
@@ -84,7 +85,7 @@ class MainActivity : ComponentActivity() {
     }
     fun review() {
         reviewId = saved.minByOrNull { p.optLong(it.str("id")) }?.str("id") ?: ""
-        reveal = false; message = ""; page = "Review"
+        inContext = false; reveal = false; message = ""; page = "Review"
     }
     BackHandler(page != "Home") { page = "Home" }
     Column {
@@ -201,9 +202,14 @@ class MainActivity : ComponentActivity() {
                             else Action("Practice another") { review() }
                         } else {
                             if (p.optLong(reviewId) > System.currentTimeMillis()) Text("Practicing early")
-                            Text(s.str("cue"))
-                            if (!reveal) Action("Reveal expression") { reveal = true }
-                            else {
+                            if (inContext) {
+                                Writing(s, inContext = true) { inContext = false; reveal = true }
+                            } else if (!reveal) {
+                                Text(s.str("cue"))
+                                Action("Try a new situation") { inContext = true }
+                                OutlinedButton({ reveal = true }, wide) { Text("Reveal expression") }
+                            } else {
+                                Text(s.str("cue"))
                                 Title(s.str("phrase")); Text(s.str("why")); Text("How did recall feel?")
                                 delays.keys.zip(listOf("now", "10 min", "1 day", "3 days")).forEach { (rating, wait) ->
                                     OutlinedButton({ vm.grade(reviewId, rating); reviewId = ""; message = "Saved · Next review: $wait" }, wide) { Text("$rating · $wait") }

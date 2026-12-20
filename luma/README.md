@@ -26,3 +26,9 @@ Documentos: [especificación](docs/master_prompt.md), [decisiones](docs/DECISION
 En Android: Learn → Practice writing bajo una situación, o Finish lesson → Practice writing. En el acompañante web: Home → Writing, o el resumen de la lección. En Getting around town, pide indicaciones a la biblioteca (“How can I get to the library?”); luego usa Show a hint para indicar un giro (“Turn right at the bank.”). Comprueba un resultado independiente y otro con ayuda. Vuelve a probar con una frase no prevista y revisa la explicación. El resumen no se guarda y el perfil no cambia.
 
 Pruebas web independientes: desde la raíz superior, con la web iniciada, ejecutar `node tests/journey.mjs` y `node tests/writing.mjs`, indicando `BASE_URL` (por defecto `http://localhost:3100`) y `CHROME_PATH` (por defecto `/usr/bin/chromium`). No sustituyen los tres objetivos Gradle ni pruebas en dispositivo.
+
+## Repaso en contexto · Fase 1
+
+Guarda “How do I get to …?” en la primera lección. En Android abre Home → Review expressions; en web Home → Flashcards. Antes de Reveal expression, elige **Try a new situation**. Pide indicaciones al museo: “How can I get to the museum?” Prueba también una respuesta no prevista, la pista y el reintento. **Rate my recall** muestra la expresión y las valoraciones; solo al seleccionar una se registra el repaso. Salir antes no programa nada. Con Good, volver de inmediato debe indicar “Practicing early”. El botón Reveal expression sigue disponible para el repaso oral original.
+
+`node tests/recall.mjs` desde la raíz web, con las mismas variables de las otras pruebas. Usa perfiles de navegador temporales y adelanta el reloj del navegador para verificar el vencimiento. No altera el reloj del dispositivo. El proyecto Android se abre desde `luma/`.
