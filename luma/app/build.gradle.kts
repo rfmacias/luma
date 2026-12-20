@@ -29,3 +29,6 @@ dependencies {
     testImplementation(libs.robolectric)
     testImplementation(libs.composeTest)
 }
+
+// Isolate Robolectric activity/Compose state between journey classes.
+tasks.withType<Test>().configureEach { forkEvery = 1 }

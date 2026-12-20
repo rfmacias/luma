@@ -66,6 +66,7 @@ class MainActivity : ComponentActivity() {
     val tabs = listOf("Home", "Learn", "Explore", "Talk", "Me")
     var page by rememberSaveable { mutableStateOf(if (p.has("name")) "Home" else "Welcome") }
     var draft by rememberSaveable { mutableStateOf(p.optString("name")) }
+    var writingId by rememberSaveable { mutableStateOf("") }
     var reviewId by rememberSaveable { mutableStateOf("") }
     var reveal by rememberSaveable { mutableStateOf(false) }
     var message by rememberSaveable { mutableStateOf("") }
@@ -141,8 +142,10 @@ class MainActivity : ComponentActivity() {
                             Image(painterResource(icons.getOrElse(i) { R.drawable.item0 }), null, Modifier.size(70.dp))
                             Title(l.str("title")); Text(l.str("goal"))
                             Action(if (p.has("done:" + l.str("id"))) "Practice again" else "Open lesson") { open(l) }
+                            TextButton({ writingId = l.str("id"); page = "Writing" }) { Text("Practice writing") }
                         } }
                     }
+                    "Writing" -> Writing(lessons.first { it.str("id") == writingId }) { page = "Learn" }
                     "Explore" -> {
                         Title("Phrase book")
                         lessons.forEach { l -> Title(l.str("title")); Text(l.str("dialog"))
@@ -184,11 +187,11 @@ class MainActivity : ComponentActivity() {
                                         remove("draft:$id"); remove("checked:$id"); remove("correct:$id")
                                     } else put("index:$id", index + 1)
                                 }
-                                if (last) page = "Complete"
+                                if (last) { writingId = id; page = "Complete" }
                             }
                         }
                     }
-                    "Complete" -> { Title("Lesson complete!"); Action("Review expressions") { review() }; Action("Back home") { page = "Home" } }
+                    "Complete" -> { Title("Lesson complete!"); Action("Practice writing") { page = "Writing" }; Action("Review expressions") { review() }; Action("Back home") { page = "Home" } }
                     "Review" -> {
                         Title("Recall practice")
                         if (message.isNotEmpty()) Text(message)

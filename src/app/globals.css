@@ -800,3 +800,16 @@ select,
     transition: none !important;
   }
 }
+.writing {
+  flex-shrink: 0;
+  min-height: 36px;
+}
+@media (max-width: 370px) {
+  .writing {
+    font-size: 13px;
+    gap: 5px;
+  }
+  .heading {
+    gap: 6px;
+  }
+}

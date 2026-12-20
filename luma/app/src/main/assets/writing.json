@@ -1,0 +1,44 @@
+{
+  "town": [
+    {
+      "scene": "You’re outside a bookstore. Ask a passerby how to get to the library.",
+      "hint": "Start with “How do I…” and name your destination.",
+      "answers": ["How do I get to the library?", "How can I get to the library?", "Could you tell me how to get to the library?", "Can you tell me how to get to the library?"],
+      "why": "Use “get to” before a place. In a direct question, put “do” or “can” before “I.”"
+    },
+    {
+      "scene": "You’re giving directions to a driver. Tell them to make a right at the bank.",
+      "hint": "Start with “Turn” and use “at” for the landmark.",
+      "answers": ["Turn right at the bank.", "Make a right at the bank.", "Take a right at the bank.", "Make a right turn at the bank."],
+      "why": "A direction can start with a verb. “Right” gives the direction and “at the bank” tells the driver where to turn."
+    }
+  ],
+  "cafe": [
+    {
+      "scene": "You’re at a juice bar. Ask for a small orange juice.",
+      "hint": "Try “Could I get…” followed by the size and drink.",
+      "answers": ["Could I get a small orange juice?", "Can I get a small orange juice?", "Could I have a small orange juice?", "Can I have a small orange juice?", "I’d like a small orange juice.", "I would like a small orange juice.", "A small orange juice, please."],
+      "why": "“A small orange juice” means one serving. Put the size before the name of the drink."
+    },
+    {
+      "scene": "At a bakery, the cashier asks, “For here or to go?” You’re taking your muffin home. Reply with “please.”",
+      "hint": "Use the option that means you’ll eat somewhere else.",
+      "answers": ["To go, please.", "I’ll take it to go, please.", "I will take it to go, please.", "Can I get it to go, please?"],
+      "why": "In the US, “to go” tells the cashier to pack your order so you can take it with you."
+    }
+  ],
+  "bus": [
+    {
+      "scene": "You’re at a train station. Ask if this train goes to the airport.",
+      "hint": "Start with “Does this train…” and use the base form of the verb.",
+      "answers": ["Does this train go to the airport?", "Does this train stop at the airport?", "Is this train going to the airport?", "Will this train take me to the airport?"],
+      "why": "After “does,” use “go,” not “goes.” Unlike “downtown,” “the airport” needs “to” after “go.”"
+    },
+    {
+      "scene": "You’re on a streetcar. Ask where to get off for the zoo.",
+      "hint": "Begin with “Where should I…” and use “for” before the destination.",
+      "answers": ["Where should I get off for the zoo?", "Where do I get off for the zoo?", "Where can I get off for the zoo?", "Where should I get off to get to the zoo?", "Which stop should I get off at for the zoo?"],
+      "why": "Use “get off” when leaving public transit. “For the zoo” explains which destination you want to reach."
+    }
+  ]
+}

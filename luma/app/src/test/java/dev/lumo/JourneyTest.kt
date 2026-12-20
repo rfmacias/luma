@@ -7,14 +7,38 @@ import org.junit.Test
 import org.junit.runner.RunWith
 import org.robolectric.RobolectricTestRunner
 
-@RunWith(RobolectricTestRunner::class)
-class JourneyTest {
+abstract class ComposeJourney {
     @get:Rule val compose = createAndroidComposeRule<MainActivity>()
-    private fun press(text: String) {
+    protected fun press(text: String) {
         val target = compose.onNodeWithText(text, substring = true)
         if (text != "Home") target.performScrollTo()
         target.assertIsDisplayed().performClick()
     }
+}
+
+@RunWith(RobolectricTestRunner::class)
+class WritingJourneyTest : ComposeJourney() {
+    @Test fun writingWithHintAndRetry() {
+        compose.waitUntil(10_000) { compose.onAllNodesWithText("Get started").fetchSemanticsNodes().isNotEmpty() }
+        press("Get started")
+        compose.onNodeWithText("Learn").performClick()
+        compose.onAllNodesWithText("Practice writing")[0].performScrollTo().performClick()
+        press("Show a hint")
+        compose.onNode(hasSetTextAction()).performTextInput("where")
+        press("Check reply")
+        press("Try again")
+        compose.onNode(hasSetTextAction()).performTextInput("How can I get to the library?")
+        press("Check reply")
+        press("Next situation")
+        compose.onNode(hasSetTextAction()).performTextInput("Turn right at the bank.")
+        press("Check reply")
+        press("See results")
+        compose.onNodeWithText("1 of 2 matched on your first try without a hint.").assertExists()
+    }
+}
+
+@RunWith(RobolectricTestRunner::class)
+class JourneyTest : ComposeJourney() {
     @Test fun profileToReview() {
         compose.waitUntil(10_000) { compose.onAllNodesWithText("Get started").fetchSemanticsNodes().isNotEmpty() }
         compose.onNode(hasSetTextAction()).performTextInput("Ana")

@@ -17,3 +17,9 @@ Diseño: blanco, tinta azul noche, índigo para acciones, lavanda para contexto,
 
 ## Orden de trabajo
 P0: ruta offline, repaso manual, persistencia y pruebas. P1: pruebas instrumentadas y migraciones, exportación, accesibilidad, errores y planificación por evidencia. P2: verificar implementación y licencia FSRS con corpus de referencia antes de sustituir intervalos. Después lectura, escucha, escritura, voz, inmersión y ampliación curricular conforme §§37–40. Sin IA en este bloque.
+
+## Fase 1 · Transferencia escrita
+
+Prioridad educativa: tras reconocer una frase, producir una respuesta en otro contexto antes de ver el modelo. Dos situaciones por tema en `app/src/main/assets/writing.json`, indexadas por los mismos ids de lección, sin cambiar `course.json` ni los índices de los ejercicios. Las dos interfaces consumen el mismo archivo; en Android se une al catálogo en memoria, nunca a `learner`.
+
+Se compara contra alternativas explícitas, normalizando mayúsculas, espacios, comas, apóstrofo tipográfico, puntuación final y la introducción “Excuse me”. No es un corrector libre. Si no coincide, se ofrece un ejemplo y una explicación, no una sentencia de incorrección. Solo cuenta como independiente el primer intento sin pista. Una pista o ver el modelo excluye esa categoría en ese ejercicio. El resumen pertenece a la ronda; no estima dominio ni modifica resultados, días o fechas de repaso v1. Sin historial nuevo hasta implementar recuperación local. Sin servicios, permisos ni telemetría adicionales.

@@ -1,5 +1,6 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
+import Writing from "./Writing";
 import Image from "next/image";
 import {
   House,
@@ -20,6 +21,7 @@ import {
   GraduationCap,
   Play,
   Download,
+  PenLine,
   RotateCcw,
   CalendarDays,
 } from "lucide-react";
@@ -64,7 +66,11 @@ const key = "lumo.profile.v1";
 const dateKey = (d: Date) =>
   [d.getFullYear(), d.getMonth() + 1, d.getDate()].join("-");
 function matches(step: Step, input: string) {
-  const normalize = (text: string) => text.trim().toLowerCase().replace(/[.!?]+$/, "");
+  const normalize = (text: string) =>
+    text
+      .trim()
+      .toLowerCase()
+      .replace(/[.!?]+$/, "");
   return step.answers.some((v) => normalize(v) === normalize(input));
 }
 function Art({ id }: { id: number }) {
@@ -423,6 +429,12 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
             <section>
               <div className="heading">
                 <h2>Quick practice</h2>
+                <button
+                  className="link writing"
+                  onClick={() => open("Writing topics")}
+                >
+                  <PenLine size={17} /> Writing
+                </button>
               </div>
               <div className="grid">
                 {practice.map((name, i) => (
@@ -538,7 +550,11 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
             </section>
             <section>
               <h2>Android · Preview build</h2>
-              <p>Android 8 or newer. Debug build for personal testing.</p>
+              <p>
+                Android 8 or newer. Debug build for personal testing. Progress
+                stays on each device. If signatures don’t match, don’t uninstall
+                your existing app: you’ll lose your progress.
+              </p>
               <a download href="/lumo-debug.apk">
                 <Download size={18} /> Download APK
               </a>
@@ -715,12 +731,37 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
               </form>
             </>
           )}
+          {modal === "Writing topics" && (
+            <>
+              <h2>Writing practice</h2>
+              <p>
+                Choose a topic. Write two replies in new situations. Results are
+                for this round only.
+              </p>
+              {lessons.map((lesson, i) => (
+                <button
+                  className="choice"
+                  key={lesson.id}
+                  onClick={() => open("Writing", i)}
+                >
+                  {lesson.title}
+                </button>
+              ))}
+            </>
+          )}
+          {modal === "Writing" && (
+            <Writing id={l.id} title={l.title} finish={() => open("")} />
+          )}
           {modal === "done" && (
             <>
               <div className="eyebrow">{l.title}</div>
               <h2>Lesson complete!</h2>
               <p>{notice}</p>
               <p className="story">Try it out loud: {l.oral}</p>
+              <button className="link" onClick={() => open("Writing", idx)}>
+                <PenLine size={18} />
+                Practice writing
+              </button>
               <button className="primary" onClick={() => open("Flashcards")}>
                 Review expressions
               </button>

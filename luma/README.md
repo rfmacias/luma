@@ -20,3 +20,9 @@ Abrir la raíz de este repositorio en Android Studio con JDK 17, Android SDK Pla
 5. Cerrar, abrir de nuevo. Verificar en Me el perfil, expresiones, contadores y lección completada. Home debe sugerir la siguiente. Revisar también Learn, Explore y Talk, rotación, escala de fuente y TalkBack.
 
 Documentos: [especificación](docs/master_prompt.md), [decisiones](docs/DECISIONS.md), [avance](docs/PROGRESS.md) y [siguiente bloque](docs/NEXT_STEPS.md).
+
+## Práctica escrita
+
+En Android: Learn → Practice writing bajo una situación, o Finish lesson → Practice writing. En el acompañante web: Home → Writing, o el resumen de la lección. En Getting around town, pide indicaciones a la biblioteca (“How can I get to the library?”); luego usa Show a hint para indicar un giro (“Turn right at the bank.”). Comprueba un resultado independiente y otro con ayuda. Vuelve a probar con una frase no prevista y revisa la explicación. El resumen no se guarda y el perfil no cambia.
+
+Pruebas web independientes: desde la raíz superior, con la web iniciada, ejecutar `node tests/journey.mjs` y `node tests/writing.mjs`, indicando `BASE_URL` (por defecto `http://localhost:3100`) y `CHROME_PATH` (por defecto `/usr/bin/chromium`). No sustituyen los tres objetivos Gradle ni pruebas en dispositivo.

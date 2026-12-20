@@ -43,7 +43,11 @@ try {
   await button("Check answer");
   await button("Finish lesson");
   await page.getByText("3 of 3 correct on this round").waitFor();
-  await button("Review expressions");
+  await button("Practice writing");
+  await page.getByText(/outside a bookstore/).waitFor();
+  await button("Close");
+  await button("Saved expressions");
+  await button("Review saved");
   await button("Reveal expression");
   await page.getByRole("button", { name: /Good/ }).click();
   await button("End review");

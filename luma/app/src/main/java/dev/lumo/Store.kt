@@ -38,7 +38,10 @@ class Store(app: Application) : AndroidViewModel(app) {
             try {
                 val course = app.assets.open("course.json").bufferedReader().use { JSONObject(it.readText()) }
                 require(course.getInt("version") == 1)
-                state.value = Screen(course.getJSONArray("lessons").objects(), db.read())
+                val lessons = course.getJSONArray("lessons").objects()
+                val writing = app.assets.open("writing.json").bufferedReader().use { JSONObject(it.readText()) }
+                lessons.forEach { it.put("writing", writing.getJSONArray(it.str("id"))) }
+                state.value = Screen(lessons, db.read())
             } catch (e: Exception) { state.value = Screen(error = "Couldn’t open your course. Restart Lumo.") }
         }
     }
