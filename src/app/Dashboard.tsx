@@ -1,6 +1,7 @@
 "use client";
 import { useEffect, useState, useRef } from "react";
 import WebBackup, { validProfile } from "./WebBackup";
+import Listening from "./Listening";
 import Reading from "./Reading";
 import Writing from "./Writing";
 import Image from "next/image";
@@ -812,7 +813,8 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
               </button>
             </>
           )}
-          {practice.includes(modal) && (
+          {modal === "Listening" && <Listening finish={() => open("")} dialogues={() => open("Dialogue", idx)} />}
+          {["Flashcards", "Speaking", "Dialogue"].includes(modal) && (
             <>
               <div className="eyebrow">
                 {modal} ·{" "}
@@ -889,11 +891,11 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
               ) : (
                 <>
                   <h2>
-                    {modal === "Listening"
+                    {modal === "Dialogue"
                       ? "Listen for the key phrases"
                       : l.oral}
                   </h2>
-                  {modal === "Listening" ? (
+                  {modal === "Dialogue" ? (
                     <>
                       <p>{l.scene}</p>
                       <button
@@ -917,11 +919,11 @@ export default function Dashboard({ lessons }: { lessons: Lesson[] }) {
                   {notice && <p>{notice}</p>}
                   <button className="choice" onClick={() => flip(!reveal)}>
                     {reveal ? "Hide" : "Show"}{" "}
-                    {modal === "Listening" ? "transcript" : "model answer"}
+                    {modal === "Dialogue" ? "transcript" : "model answer"}
                   </button>
                   {reveal && (
                     <p className="story">
-                      {modal === "Listening" ? l.dialog : l.model}
+                      {modal === "Dialogue" ? l.dialog : l.model}
                     </p>
                   )}
                   <button

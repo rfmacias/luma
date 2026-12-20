@@ -55,6 +55,19 @@ class AndroidTest {
             assertTrue(answers.distinct().size >= 2 && answers.none { it.isBlank() })
         }
     }
+    @Test fun listeningContent() {
+        val assets = RuntimeEnvironment.getApplication().assets
+        val tasks = assets.open("listening.json").bufferedReader().use { org.json.JSONArray(it.readText()).objects() }
+        assertEquals(mapOf("town" to 2, "bus" to 2, "cafe" to 2), tasks.groupingBy { it.str("lesson") }.eachCount())
+        assertEquals(tasks.size, tasks.distinctBy { it.str("id") }.size)
+        tasks.forEach { task ->
+            listOf("text", "ask", "hint", "why").forEach { assertTrue(task.str(it).isNotBlank()) }
+            val options = task.choices("options")
+            assertEquals(3, options.distinct().size)
+            assertTrue(task.getInt("answer") in options.indices)
+            assets.openFd("audio/${task.str("id")}.mp3").use { assertTrue(it.length > 10000) }
+        }
+    }
     @Test fun readingContent() {
         val assets = RuntimeEnvironment.getApplication().assets
         val notices = assets.open("reading.json").bufferedReader().use { org.json.JSONArray(it.readText()).objects() }

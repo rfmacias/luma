@@ -128,6 +128,7 @@ class MainActivity : ComponentActivity() {
                         }
                         Title("Quick practice")
                         OutlinedButton({ page = "Reading" }, wide, shape = shape) { Text("Reading · City signs") }
+                        OutlinedButton({ page = "Listening" }, wide, shape = shape) { Text("Listening · City life") }
                         val due = saved.count { p.optLong(it.str("id")) <= System.currentTimeMillis() }
                         listOf(
                             Triple(R.drawable.item0, "Review expressions · $due due", "Review"),
@@ -152,6 +153,7 @@ class MainActivity : ComponentActivity() {
                         } }
                     }
                     "Reading" -> Reading(lessons, scroll) { page = "Home" }
+                    "Listening" -> Listening(lessons, scroll) { page = "Home" }
                     "Writing" -> Writing(lessons.first { it.str("id") == writingId }) { page = "Learn" }
                     "Explore" -> {
                         Title("Phrase book")

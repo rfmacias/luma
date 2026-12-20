@@ -103,3 +103,30 @@ class ReadingJourneyTest : ComposeJourney() {
         compose.onNodeWithText("Getting around town").assertExists()
     }
 }
+
+@RunWith(RobolectricTestRunner::class)
+class ListeningJourneyTest : ComposeJourney() {
+    @Test fun transcriptAndRetry() {
+        compose.waitUntil(15_000) { compose.onAllNodesWithText("Get started").fetchSemanticsNodes().isNotEmpty() }
+        press("Get started")
+        press("Listening · City life")
+        press("Left")
+        compose.onNodeWithText("Check answer").assertIsNotEnabled()
+        press("Show transcript")
+        press("Hide transcript")
+        press("Check answer")
+        compose.onNodeWithText("Listen again.").assertExists()
+        press("Try again")
+        val answers = listOf("Right", "Two blocks", "Small", "By the window", "Two stops from now", "8:50")
+        answers.forEachIndexed { index, answer ->
+            if (index > 0) press("Show transcript")
+            compose.onNodeWithText(answer).performScrollTo().performClick()
+            press("Check answer")
+            compose.onNodeWithText("That’s right!").assertExists()
+            press(if (index == answers.lastIndex) "See results" else "Next clip")
+        }
+        compose.onNodeWithText("0 of 6 correct", substring = true).assertExists()
+        press("Done")
+        compose.onNodeWithText("Getting around town").assertExists()
+    }
+}

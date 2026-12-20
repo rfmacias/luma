@@ -1,0 +1,44 @@
+[
+  {
+    "id": "corner", "lesson": "town", "ask": "Which way do you turn at the bank?",
+    "text": "Go straight past the park. Turn right at the bank. The library is on your left.",
+    "options": ["Left", "Right", "Go straight"], "answer": 1,
+    "hint": "Listen for the direction right after “turn.”",
+    "why": "Turn right at the bank. Left tells you which side the library is on."
+  },
+  {
+    "id": "walk", "lesson": "town", "ask": "How far is the post office from here?",
+    "text": "The post office is two blocks from here. The hotel is one more block past it.",
+    "options": ["One block", "Three blocks", "Two blocks"], "answer": 2,
+    "hint": "Listen for the first distance. Stop before the hotel.",
+    "why": "The post office is two blocks away. The extra block takes you to the hotel."
+  },
+  {
+    "id": "size", "lesson": "cafe", "ask": "What size coffee does the customer want?",
+    "text": "Can I get a small coffee and a large iced tea, please?",
+    "options": ["Small", "Medium", "Large"], "answer": 0,
+    "hint": "Listen for the word just before “coffee.”",
+    "why": "Small goes with coffee. Large describes the iced tea."
+  },
+  {
+    "id": "pickup", "lesson": "cafe", "ask": "Where do you pick up your drink?",
+    "text": "You can pay here at the register. Pick up your drink by the window, not at the door.",
+    "options": ["At the register", "At the door", "By the window"], "answer": 2,
+    "hint": "Listen for the place after “pick up your drink.”",
+    "why": "Pay at the register, then get your drink by the window. By means near."
+  },
+  {
+    "id": "stop", "lesson": "bus", "ask": "When should you get off for the museum?",
+    "text": "The next stop is City Hall. For the museum, get off at the stop after that.",
+    "options": ["At the next stop", "Two stops from now", "Three stops from now"], "answer": 1,
+    "hint": "What does “after that” refer to?",
+    "why": "Stay on the bus at City Hall. The museum is one stop after City Hall."
+  },
+  {
+    "id": "time", "lesson": "bus", "ask": "When does the bus leave today?",
+    "text": "The bus usually leaves at eight fifteen. Today it leaves at eight fifty.",
+    "options": ["8:50", "8:15", "8:05"], "answer": 0,
+    "hint": "Listen for the number after “today.”",
+    "why": "Fifty means 50. Fifteen means 15. The usual time is not the time for today."
+  }
+]

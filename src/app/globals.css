@@ -847,3 +847,21 @@ select,
 }
 
 .backup-actions { display: flex; gap: 18px; flex-wrap: wrap; margin-top: 14px; }
+
+.clip-controls {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-top: 18px;
+}
+.clip-controls button {
+  flex: 1 1 150px;
+  color: var(--blue);
+  min-height: 46px;
+  border-radius: 13px;
+  background: #efefff;
+}
+.clip-controls button:first-child {
+  background: var(--blue);
+  color: white;
+}

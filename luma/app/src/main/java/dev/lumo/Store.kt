@@ -46,6 +46,8 @@ class Store(app: Application) : AndroidViewModel(app) {
                 val course = app.assets.open("course.json").bufferedReader().use { JSONObject(it.readText()) }
                 require(course.getInt("version") == 1)
                 val lessons = course.getJSONArray("lessons").objects()
+                val clips = app.assets.open("listening.json").bufferedReader().use { JSONArray(it.readText()).objects() }
+                lessons.forEach { lesson -> lesson.put("listening", JSONArray(clips.filter { it.str("lesson") == lesson.str("id") })) }
                 val notices = app.assets.open("reading.json").bufferedReader().use { JSONArray(it.readText()).objects() }
                 lessons.forEach { lesson -> lesson.put("reading", notices.single { it.str("id") == lesson.str("id") }) }
                 val writing = app.assets.open("writing.json").bufferedReader().use { JSONObject(it.readText()) }
