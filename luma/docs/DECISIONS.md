@@ -1,0 +1,19 @@
+# Fase 0 · alcance y decisiones
+
+Base: main contenía solo docs/master_prompt.md. Objetivo: autonomía en inglés estadounidense, no puntos. Presupuesto y telemetría cero. La interfaz es íntegramente en inglés (§1); ayuda española opcional de §5 queda para más adelante. A1 califica el material, no al alumno. No hay prueba obligatoria.
+
+## Producto y navegación
+Home → sugerencia reanudable → contexto y elección → completar de memoria → respuesta razonada y guardado → resumen → repaso diferido. Learn: cualquier lección sin bloqueo. Explore: expresiones en contexto. Talk: respuesta oral antes de revelar un modelo, sin grabación. Me: perfil, actividad y guardados. Perfil editable y omisible. Prioridad: completar este circuito, cerrar y recuperar sin red. No añadir pestañas vacías.
+
+Referentes conceptuales (no auditoría de versiones): Anki/Quizlet para recuperación, sin separar las frases de la situación; Duolingo/Babbel/Busuu para rutas cortas sin confundir racha con competencia. LingQ/Readlang/Kindle/Beelinguapp para lectura con ayudas que no interrumpan; Language Reactor/Cake/FluentU/YouGlish/Memrise para contexto audiovisual sin depender de catálogos ajenos. Pimsleur/Speak/ELSA para producción, sin asumir que transcripción mide pronunciación. Grammarly para revisión explicada, no reescritura silenciosa.
+
+## Fundamento
+[CEFR Companion Volume](https://www.coe.int/en/web/common-european-framework-reference-languages/cefr-companion-volume): tareas observables, no certificación. [Karpicke y Roediger 2008](https://pubmed.ncbi.nlm.nih.gov/18276894/): recuperar vocabulario repetidamente favoreció recuerdo diferido en ese estudio. No prueba transferencia oral. Hipótesis a probar: contexto breve, andamiaje decreciente, variación de escenario y autoevaluación reducen fricción. Las demoras iniciales son heurísticas, no FSRS. No inferir dominio por exposición. Evaluar después con tareas nuevas.
+
+## Arquitectura y riesgos
+JDK 17, [AGP 8.7.3 / Gradle 8.9 / API 35](https://developer.android.com/build/releases/agp-8-7-0-release-notes), [plugin Compose alineado con Kotlin](https://developer.android.com/jetpack/androidx/releases/compose-kotlin) 2.0.21. Un módulo, Compose Material 3, ViewModel → StateFlow, SQLite privado v1 con instantánea transaccional, sin red ni copia automática. AndroidX/Kotlin bajo Apache 2.0; SDK bajo términos Android, no redistribuir herramientas. SQLite del sistema evita procesador adicional para una sola fila; migrar de forma no destructiva a Room al normalizar eventos, DataStore si preferencias independientes. Back y destinos simples antes de grafo complejo. Catálogo JSON versionado separado, claves estables. Riesgos: reordenar pasos en sesiones abiertas, cambios de reloj, pérdida al desinstalar, autoevaluación sesgada. Exportación antes de ampliar historial. No instalar servicios externos.
+
+Diseño: blanco, tinta azul noche, índigo para acciones, lavanda para contexto, verde para acierto. Composición editorial, ilustración local, tarjetas redondeadas, paso único, texto escalable, errores con palabras y controles táctiles. Verificar TalkBack y pantallas pequeñas en hardware.
+
+## Orden de trabajo
+P0: ruta offline, repaso manual, persistencia y pruebas. P1: pruebas instrumentadas y migraciones, exportación, accesibilidad, errores y planificación por evidencia. P2: verificar implementación y licencia FSRS con corpus de referencia antes de sustituir intervalos. Después lectura, escucha, escritura, voz, inmersión y ampliación curricular conforme §§37–40. Sin IA en este bloque.

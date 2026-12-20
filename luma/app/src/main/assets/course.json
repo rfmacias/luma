@@ -1,0 +1,136 @@
+{
+  "version": 1,
+  "level": "A1",
+  "lessons": [
+    {
+      "id": "town",
+      "title": "Getting around town",
+      "goal": "Ask for directions and follow a simple route.",
+      "scene": "You’re near the bay. You need to get to the ferry terminal.",
+      "dialog": "Excuse me, how do I get to the ferry terminal? Go straight for two blocks. Turn left at the light. It’s on your right.",
+      "oral": "You’re at the ferry terminal. Ask a stranger for directions to the park.",
+      "model": "Excuse me, how do I get to the park?",
+      "steps": [
+        {
+          "id": "directions",
+          "prompt": "Which question asks for a route?",
+          "options": [
+            "When does the ferry leave?",
+            "How do I get to the ferry terminal?",
+            "How much is the ferry?"
+          ],
+          "answers": ["How do I get to the ferry terminal?"],
+          "phrase": "How do I get to …?",
+          "cue": "Ask someone for directions to a place.",
+          "why": "Use “how” to ask about the route. “When” asks about time, and “how much” asks about cost."
+        },
+        {
+          "id": "blocks",
+          "prompt": "“Go straight for two blocks.” What should you do?",
+          "options": [
+            "Walk straight for two blocks.",
+            "Turn around now.",
+            "Take the second bus."
+          ],
+          "answers": ["Walk straight for two blocks."],
+          "phrase": "Go straight for two blocks.",
+          "cue": "Tell someone to continue ahead for two blocks.",
+          "why": "A city block is the distance between two intersecting streets. Go straight means don’t turn."
+        },
+        {
+          "id": "turn",
+          "prompt": "Complete the direction with the opposite of right: “Turn ___ at the light.”",
+          "options": [],
+          "answers": ["left"],
+          "phrase": "Turn left at the light.",
+          "cue": "Tell a driver to go left at a traffic light.",
+          "why": "Use “at” to mark the point where you turn. In the US, “the light” often means the traffic light."
+        }
+      ]
+    },
+    {
+      "id": "cafe",
+      "title": "At the coffee shop",
+      "goal": "Order a drink and take it with you.",
+      "scene": "You stop for coffee on your way to the park.",
+      "dialog": "Hi, could I get a small iced coffee? Sure. For here or to go? To go, please. That’s all, thanks.",
+      "oral": "Order a large hot tea to take with you.",
+      "model": "Could I get a large hot tea to go, please?",
+      "steps": [
+        {
+          "id": "order",
+          "prompt": "Which line politely orders a drink?",
+          "options": [
+            "I make coffee every day.",
+            "Coffee is hot.",
+            "Could I get a small iced coffee?"
+          ],
+          "answers": ["Could I get a small iced coffee?"],
+          "phrase": "Could I get …?",
+          "cue": "Start a polite order at a café.",
+          "why": "“Could I get” is a common, polite way to order in the US. Add the size before the drink."
+        },
+        {
+          "id": "take",
+          "prompt": "“For here or to go?” You’re leaving. What do you say?",
+          "options": ["For here, please.", "To go, please."],
+          "answers": ["To go, please."],
+          "phrase": "To go, please.",
+          "cue": "Say you want to take your order with you.",
+          "why": "“For here” means you’ll stay. “To go” means you’ll take it away."
+        },
+        {
+          "id": "all",
+          "prompt": "You don’t need anything else. Complete with a word meaning everything: “That’s ___, thanks.”",
+          "options": [],
+          "answers": ["all"],
+          "phrase": "That’s all, thanks.",
+          "cue": "Politely finish placing your order.",
+          "why": "“That’s all” closes the order. Adding “thanks” keeps it friendly."
+        }
+      ]
+    },
+    {
+      "id": "bus",
+      "title": "Taking the bus",
+      "goal": "Check the route and find your stop.",
+      "scene": "You’re at a bus stop. You want to visit the art museum.",
+      "dialog": "Does this bus go downtown? Yes. Where should I get off for the museum? Get off at Pine Street. It’s the next stop.",
+      "oral": "Ask a driver if the bus goes downtown and where to leave the bus for the library.",
+      "model": "Does this bus go downtown? Where should I get off for the library?",
+      "steps": [
+        {
+          "id": "downtown",
+          "prompt": "Ask if this bus goes to the center of the city.",
+          "options": [
+            "Does this bus go downtown?",
+            "Is the bus late?",
+            "Where can I buy a ticket?"
+          ],
+          "answers": ["Does this bus go downtown?"],
+          "phrase": "Does this bus go downtown?",
+          "cue": "Check if a bus goes to the city center.",
+          "why": "Use “does” with the singular “bus” and keep “go” in its base form. No “to” before “downtown.”"
+        },
+        {
+          "id": "next",
+          "prompt": "The driver says, “It’s the next stop.” When should you leave the bus?",
+          "options": ["After three more stops.", "At the coming stop."],
+          "answers": ["At the coming stop."],
+          "phrase": "It’s the next stop.",
+          "cue": "Say the destination is one stop away.",
+          "why": "“Next” means the first stop after this one, not the last stop on the route."
+        },
+        {
+          "id": "off",
+          "prompt": "Complete the opposite of “get on”: “Where should I get ___ for the museum?”",
+          "options": [],
+          "answers": ["off"],
+          "phrase": "Where should I get off?",
+          "cue": "Ask which stop to leave the bus at.",
+          "why": "Get on a bus to board it. Get off a bus to leave it. For a car, say “get out.”"
+        }
+      ]
+    }
+  ]
+}

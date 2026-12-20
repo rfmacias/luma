@@ -1,0 +1,22 @@
+# Lumo · English Immersion
+
+Aplicación Android nativa de uso personal. Primera ruta: **City life** (material orientativo A1). Aprender a pedir indicaciones, pedir café y ubicarse en un autobús. La interfaz y los ejemplos están en inglés estadounidense. Sin cuenta, telemetría, micrófono, secretos, servidores ni permisos de Internet. No depende del visor web.
+
+## Ejecutar
+
+Abrir la raíz de este repositorio en Android Studio con JDK 17, Android SDK Platform 35, Platform Tools y Build Tools 34.0.0 instalados. Configurar ANDROID_HOME o sdk.dir en local.properties local. Gradle necesita red la primera vez para obtener dependencias y el entorno de Robolectric. Una vez instalada, la aplicación usa recursos locales.
+
+- Linux/macOS: `./gradlew assembleDebug testDebugUnitTest lintDebug` (Windows: `gradlew.bat`).
+- APK de desarrollo: `app/build/outputs/apk/debug/app-debug.apk`. Android 8.0+ (API 26). No es un lanzamiento de producción.
+- Dispositivo de pruebas autorizado: `adb devices` y `adb install -r app/build/outputs/apk/debug/app-debug.apk`. Las actualizaciones requieren la misma firma. No desinstalar para resolver conflictos si hay datos importantes; aún no hay exportación.
+- Informes: `app/build/reports/tests/testDebugUnitTest/index.html` y `app/build/reports/lint-results-debug.html`.
+
+## Aceptación manual
+
+1. Activar modo avión. Abrir Lumo, escribir un nombre o elegir Skip. Home debe funcionar sin registro.
+2. Start lesson → elegir una pregunta sobre la ruta → Check answer. Comprobar feedback incluso en error. Save expression → Continue.
+3. Salir y cerrar. Reabrir → Resume lesson debe continuar en el segundo ejercicio. Terminar los tres, incluido el hueco escrito. La finalización no implica dominio.
+4. Review expressions → intentar decir la frase antes de Reveal expression. Good aplaza un día y Again permite repetir ahora. No se califica la voz.
+5. Cerrar, abrir de nuevo. Verificar en Me el perfil, expresiones, contadores y lección completada. Home debe sugerir la siguiente. Revisar también Learn, Explore y Talk, rotación, escala de fuente y TalkBack.
+
+Documentos: [especificación](docs/master_prompt.md), [decisiones](docs/DECISIONS.md), [avance](docs/PROGRESS.md) y [siguiente bloque](docs/NEXT_STEPS.md).
